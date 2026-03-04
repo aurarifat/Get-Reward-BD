@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Get Reward BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --primary: #16a34a;
+  --primary-light: #22c55e;
+  --primary-dark: #15803d;
+  --bg: #f0fdf4;
+  --bg-card: #ffffff;
+  --bg-secondary: #f7fef9;
+  --text: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #d1fae5;
+  --shadow: 0 2px 16px rgba(22,163,74,0.08);
+  --shadow-lg: 0 8px 32px rgba(22,163,74,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --neon: #16a34a;
+}
+
+/* ========== DARK MODE ========== */
+body.dark {
+  --bg: #0a0a0a;
+  --bg-card: #1a1a1a;
+  --bg-secondary: #111;
+  --text: #e5e5e5;
+  --text-secondary: #9ca3af;
+  --border: #2a3a2e;
+  --shadow: 0 2px 16px rgba(0,255,100,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,255,100,0.08);
+  --neon: #39ff14;
+  --primary: #39ff14;
+  --primary-light: #50ff30;
+  --primary-dark: #20cc10;
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* ========== BLUR OVERLAY ========== */
+#appBlur {
+  filter: blur(8px);
+  pointer-events: none;
+  transition: filter 0.6s ease;
+}
+#appBlur.clear {
+  filter: none;
+  pointer-events: auto;
+}
+
+/* ========== MODAL OVERLAY ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  padding: 20px;
+}
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ========== MODAL BOX ========== */
+.modal-box {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  transform: scale(1);
+  transition: transform 0.4s ease;
+}
+.modal-overlay.hidden .modal-box { transform: scale(0.9); }
+.modal-box h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.modal-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* ========== INPUT ========== */
+.input-group { margin-bottom: 16px; text-align: left; }
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--bg-secondary);
+  color: var(--text);
+  outline: none;
+  transition: var(--transition);
+}
+.input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-full { width: 100%; }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-danger { border-color: #ef4444; color: #ef4444; background: transparent; }
+.btn-danger:hover { background: #ef4444; color: #fff; }
+.btn-success { border-color: #16a34a; color: #fff; background: #16a34a; }
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ========== LOADING SPINNER ========== */
+.loader-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+}
+.loader-container.active { display: flex; }
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ========== APP LAYOUT ========== */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.header-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.header-back {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text);
+  font-size: 18px;
+}
+.header-back:hover { border-color: var(--primary); }
+
+/* ========== PAGE CONTENT ========== */
+.page {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 0.35s ease;
+}
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== CARD ========== */
+.card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* ========== HOME PAGE ========== */
+.home-logo {
+  text-align: center;
+  padding: 10px 0;
+}
+.home-logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+.home-logo .logo-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  border: 2px solid var(--border);
+}
+.greeting-small {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.greeting-big {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 6px 0 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: welcomePulse 2s ease-in-out infinite alternate;
+}
+@keyframes welcomePulse {
+  from { opacity: 0.85; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.02); }
+}
+
+/* ========== STATS GRID ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-icon { font-size: 24px; margin-bottom: 6px; }
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-section { margin-bottom: 16px; }
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-header span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.progress-bar-bg {
+  height: 12px;
+  background: var(--bg-secondary);
+  border-radius: 100px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  z-index: 200;
+  padding: 6px 0 env(safe-area-inset-bottom, 6px);
+  transition: var(--transition);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  gap: 3px;
+  position: relative;
+}
+.nav-item.active { color: var(--primary); }
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 0 0 4px 4px;
+}
+.nav-icon { font-size: 20px; }
+
+/* ========== TASK PAGE ========== */
+.ad-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+.ad-link-item .ad-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.ad-link-item .ad-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+.ad-status.pending { background: #fef3c7; color: #b45309; }
+.ad-status.watching { background: #dbeafe; color: #2563eb; }
+.ad-status.done { background: #dcfce7; color: #16a34a; }
+
+/* ========== COUNTDOWN ========== */
+.countdown-display {
+  text-align: center;
+  padding: 16px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========== HISTORY PAGE ========== */
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.history-item:last-child { border-bottom: none; }
+.history-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.history-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ========== WITHDRAW ========== */
+.withdraw-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.withdraw-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.withdraw-row:last-child { border-bottom: none; }
+.withdraw-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.withdraw-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.withdraw-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.status-pending { background: #fef3c7; color: #b45309; }
+.status-approved { background: #dcfce7; color: #16a34a; }
+.status-rejected { background: #fee2e2; color: #ef4444; }
+
+/* ========== SETTINGS ========== */
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+.setting-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.setting-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* ========== TOGGLE SWITCH ========== */
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toggle input { display: none; }
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 100px;
+  transition: var(--transition);
+  border: 1.5px solid var(--border);
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: var(--transition);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.toggle input:checked + .toggle-slider {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* ========== ADMIN PANEL ========== */
+.admin-section { margin-bottom: 20px; }
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.admin-stat {
+  text-align: center;
+  padding: 14px 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.admin-stat .val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.admin-stat .lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.admin-request {
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-card);
+}
+.admin-request-info {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ========== ANNOUNCEMENT ========== */
+.announcement-bar {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+.announcement-bar.visible { display: block; }
+
+/* ========== RULES ========== */
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rule-item:last-child { border-bottom: none; }
+.rule-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.rule-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ========== CONFIRM MODAL ========== */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.confirm-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.confirm-box {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+.confirm-overlay.show .confirm-box { transform: scale(1); }
+.confirm-box h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.confirm-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.confirm-btns {
+  display: flex;
+  gap: 10px;
+}
+.confirm-btns .btn { flex: 1; }
+
+/* ========== SUCCESS ANIMATION ========== */
+.success-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 10000;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 4px 20px rgba(22,163,74,0.3);
+  max-width: 90%;
+  text-align: center;
+}
+.success-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== ADMIN LOGIN MODAL ========== */
+.admin-login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9997;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.admin-login-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.error-msg {
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  display: none;
+}
+.error-msg.visible { display: block; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .admin-stat-grid { grid-template-columns: 1fr 1fr; }
+  .greeting-big { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== SUCCESS TOAST ========== -->
+<div class="success-toast" id="successToast">✓ Success!</div>
+
+<!-- ========== REGISTRATION MODAL ========== -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal-box">
+    <div id="regForm">
+      <h2>🎁 Get Reward BD</h2>
+      <p>Create your account to start earning rewards</p>
+      <div class="input-group">
+        <label>First Name</label>
+        <input type="text" id="firstName" placeholder="Enter first name" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label>Last Name</label>
+        <input type="text" id="lastName" placeholder="Enter last name" autocomplete="off">
+      </div>
+      <button class="btn btn-primary btn-full" id="submitReg" style="margin-top:8px">Submit</button>
+    </div>
+    <div class="loader-container" id="regLoader">
+      <div class="spinner"></div>
+      <div class="loader-text">Setting up your account...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONFIRM MODAL ========== -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Confirm</h3>
+    <p id="confirmMsg">Are you sure?</p>
+    <div class="confirm-btns">
+      <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+      <button class="btn btn-primary" id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN LOGIN MODAL ========== -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="modal-box">
+    <h2>🔐 Admin Login</h2>
+    <p>Enter admin credentials to continue</p>
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="Password" autocomplete="off">
+    </div>
+    <div class="error-msg" id="adminError">Invalid credentials. Access denied.</div>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeAdminLogin()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" id="adminLoginBtn">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="appBlur">
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <div class="header" id="appHeader">
+      <div id="headerBack" class="header-back" style="visibility:hidden" onclick="goHome()">←</div>
+      <div class="header-title" id="headerTitle">Get Reward BD</div>
+      <div style="width:36px"></div>
+    </div>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page active" id="pageHome">
+      <!-- Announcement -->
+      <div class="announcement-bar" id="announcement"></div>
+      <div class="home-logo">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'" style="display:inline-block">
+        <div class="logo-placeholder" style="display:none">GR</div>
+      </div>
+      <div class="greeting-small" id="greetSmall">Hello</div>
+      <div class="greeting-big" id="greetBig">Welcome!</div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="homePoints">0</div>
+          <div class="stat-label">Your Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value" id="homeBalance">0</div>
+          <div class="stat-label">Balance (BDT)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Ad Progress</div>
+        <div class="progress-section">
+          <div class="progress-header">
+            <span id="progressText">0 / 3 Ads</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:8px">Complete 3 ads to earn 1 Point (1 BDT)</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📈 Quick Stats</div>
+        <div class="withdraw-info">
+          <div class="withdraw-row">
+            <span class="withdraw-label">Today's Ads</span>
+            <span class="withdraw-value" id="homeTodayAds">0</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Total Ads</span>
+            <span class="withdraw-value" id="homeTotalAds">0</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Min Withdraw</span>
+            <span class="withdraw-value">399 BDT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RULES PAGE ===== -->
+    <div class="page" id="pageRules">
+      <div class="card">
+        <div class="card-title">📜 Rules & Guidelines</div>
+        <div class="rule-item">
+          <div class="rule-icon">📺</div>
+          <div class="rule-text">3 Ads = 1 Point. Watch 3 complete ads to earn 1 point.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">💵</div>
+          <div class="rule-text">1 Point = 1 BDT. Each point is worth exactly 1 Bangladeshi Taka.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">🏦</div>
+          <div class="rule-text">Minimum Withdraw: 399 BDT. You need at least 399 points to withdraw.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">⏱️</div>
+          <div class="rule-text">Must wait 25 seconds per ad. Each ad requires a minimum 25 second viewing time.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">🚫</div>
+          <div class="rule-text">Fake activity may cause account ban. Any fraudulent behavior will result in permanent suspension.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">📲</div>
+          <div class="rule-text">Withdraw only via Telegram. All withdrawal requests are processed through Telegram.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TASK PAGE ===== -->
+    <div class="page" id="pageTask">
+      <div class="card">
+        <div class="card-title">🎯 Watch Ads & Earn</div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Click a link to open the ad. Wait 25 seconds to complete.</p>
+        <div id="adList"></div>
+      </div>
+      <div class="card" id="countdownCard" style="display:none">
+        <div class="card-title">⏳ Watching Ad...</div>
+        <div class="countdown-display" id="countdownTimer">25</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="countdownBar" style="width:0%"></div>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:10px">Please wait for the timer to complete</p>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY PAGE ===== -->
+    <div class="page" id="pageHistory">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="histTodayAds">0</div>
+          <div class="stat-label">Today's Ads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value" id="histTotalAds">0</div>
+          <div class="stat-label">Total Ads</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat-card" style="border:none;box-shadow:none;padding:0;margin-bottom:16px">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="histTotalPoints">0</div>
+          <div class="stat-label">Total Points Earned</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📝 Activity Log</div>
+        <div id="historyLog">
+          <p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0">No activity yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== WITHDRAW PAGE ===== -->
+    <div class="page" id="pageWithdraw">
+      <div class="card">
+        <div class="card-title">💸 Withdraw Funds</div>
+        <div class="withdraw-info">
+          <div class="withdraw-row">
+            <span class="withdraw-label">First Name</span>
+            <span class="withdraw-value" id="wdFirstName">-</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Last Name</span>
+            <span class="withdraw-value" id="wdLastName">-</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Balance</span>
+            <span class="withdraw-value" id="wdBalance">0 BDT</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Telegram Username</label>
+          <input type="text" id="telegramUser" placeholder="@username">
+        </div>
+        <button class="btn btn-primary btn-full" id="requestWithdraw" style="margin-top:8px">📤 Request Withdraw</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Withdraw History</div>
+        <div id="withdrawHistory">
+          <p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0">No withdrawals yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <div class="page" id="pageSettings">
+      <div class="card">
+        <div class="card-title">⚙️ Preferences</div>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">🌙 Dark Mode</div>
+            <div class="setting-desc">Switch to dark theme</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="darkToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">🔔 Notifications</div>
+            <div class="setting-desc">Enable app notifications</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="notifToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">🔊 Sound Effects</div>
+            <div class="setting-desc">Toggle sound on actions</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="soundToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">🟢 Live Mode</div>
+            <div class="setting-desc">Enable live updates</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="liveToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👤 Profile Info</div>
+        <div class="withdraw-info">
+          <div class="withdraw-row">
+            <span class="withdraw-label">Name</span>
+            <span class="withdraw-value" id="settingsName">-</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Points</span>
+            <span class="withdraw-value" id="settingsPoints">0</span>
+          </div>
+          <div class="withdraw-row">
+            <span class="withdraw-label">Balance</span>
+            <span class="withdraw-value" id="settingsBalance">0 BDT</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline btn-full" onclick="openAdminLogin()" style="margin-bottom:12px">🔐 Login As Admin</button>
+      <button class="btn btn-danger btn-full" onclick="resetApp()">🗑️ Reset All Data</button>
+    </div>
+
+    <!-- ===== ADMIN PAGE ===== -->
+    <div class="page" id="pageAdmin">
+      <div class="card">
+        <div class="card-title">🛡️ Admin Dashboard</div>
+        <div class="admin-stat-grid">
+          <div class="admin-stat">
+            <div class="val" id="adminTotalUsers">1</div>
+            <div class="lbl">Users</div>
+          </div>
+          <div class="admin-stat">
+            <div class="val" id="adminTotalAds">0</div>
+            <div class="lbl">Total Ads</div>
+          </div>
+          <div class="admin-stat">
+            <div class="val" id="adminTotalEarnings">0</div>
+            <div class="lbl">Earnings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📢 Announcement</div>
+        <div class="input-group">
+          <label>Banner Text</label>
+          <input type="text" id="announcementInput" placeholder="Enter announcement...">
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="setAnnouncement()">Set</button>
+          <button class="btn btn-outline btn-sm" onclick="clearAnnouncement()">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 Manage Ad Links</div>
+        <div id="adminAdLinks"></div>
+        <div class="input-group" style="margin-top:12px">
+          <label>Link Name</label>
+          <input type="text" id="newLinkName" placeholder="e.g. Direct Link-06">
+        </div>
+        <div class="input-group">
+          <label>Link URL</label>
+          <input type="text" id="newLinkUrl" placeholder="https://example.com">
+        </div>
+        <button class="btn btn-primary btn-sm btn-full" onclick="addAdLink()">+ Add Link</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📥 Withdraw Requests</div>
+        <div id="adminWithdrawRequests">
+          <p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:10px 0">No pending requests</p>
+        </div>
+      </div>
+
+      <button class="btn btn-danger btn-full" onclick="logoutAdmin()">🚪 Logout Admin</button>
+    </div>
+
+  </div>
+
+  <!-- ===== BOTTOM NAVIGATION ===== -->
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-page="pageHome">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-page="pageRules">
+      <span class="nav-icon">📜</span>
+      <span>Rules</span>
+    </button>
+    <button class="nav-item" data-page="pageTask">
+      <span class="nav-icon">🎯</span>
+      <span>Task</span>
+    </button>
+    <button class="nav-item" data-page="pageHistory">
+      <span class="nav-icon">📊</span>
+      <span>History</span>
+    </button>
+    <button class="nav-item" data-page="pageWithdraw">
+      <span class="nav-icon">💸</span>
+      <span>Withdraw</span>
+    </button>
+    <button class="nav-item" data-page="pageSettings">
+      <span class="nav-icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   GET REWARD BD - Complete App Logic
+   ================================================================ */
+
+// ========== STATE MANAGEMENT ==========
+const DEFAULT_AD_LINKS = [
+  { name: 'Direct Link-01', url: 'https://www.google.com' },
+  { name: 'Direct Link-02', url: 'https://www.google.com' },
+  { name: 'Direct Link-03', url: 'https://www.google.com' },
+  { name: 'Direct Link-04', url: 'https://www.google.com' },
+  { name: 'Direct Link-05', url: 'https://www.google.com' }
+];
+
+const ADMIN_USER = 'Rifat 99 aura @##';
+const ADMIN_PASS = 'Rifat Never Loss Yuck You';
+
+let state = {
+  user: null,
+  points: 0,
+  balance: 0,
+  adProgress: 0,
+  totalAds: 0,
+  todayAds: 0,
+  todayDate: new Date().toISOString().split('T')[0],
+  history: [],
+  withdrawRequests: [],
+  adLinks: [...DEFAULT_AD_LINKS],
+  adStatus: {},
+  announcement: '',
+  darkMode: false,
+  notifications: true,
+  sound: false,
+  liveMode: true,
+  isAdmin: false,
+  tamperHash: ''
+};
+
+// ========== STORAGE HELPERS ==========
+function generateHash(data) {
+  let str = JSON.stringify(data);
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const chr = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + chr;
+    hash |= 0;
+  }
+  return hash.toString(36);
+}
+
+function saveState() {
+  const toSave = { ...state };
+  toSave.tamperHash = '';
+  toSave.tamperHash = generateHash(toSave);
+  try {
+    localStorage.setItem('getRewardBD', JSON.stringify(toSave));
+  } catch (e) { /* storage full fallback */ }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('getRewardBD');
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+
+    // Tamper detection
+    const savedHash = parsed.tamperHash;
+    parsed.tamperHash = '';
+    const expectedHash = generateHash(parsed);
+    if (savedHash !== expectedHash) {
+      showToast('⚠️ Data tamper detected! Resetting.');
+      localStorage.removeItem('getRewardBD');
+      return false;
+    }
+
+    // Restore state
+    Object.assign(state, parsed);
+
+    // Check if new day
+    const today = new Date().toISOString().split('T')[0];
+    if (state.todayDate !== today) {
+      state.todayAds = 0;
+      state.todayDate = today;
+      state.adStatus = {};
+    }
+
+    return !!state.user;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ========== DOM HELPERS ==========
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+function showToast(msg) {
+  const toast = $('#successToast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+let confirmCallback = null;
+function showConfirm(title, msg, cb) {
+  $('#confirmTitle').textContent = title;
+  $('#confirmMsg').textContent = msg;
+  confirmCallback = cb;
+  $('#confirmOverlay').classList.add('show');
+}
+
+$('#confirmCancel').addEventListener('click', () => {
+  $('#confirmOverlay').classList.remove('show');
+  confirmCallback = null;
+});
+$('#confirmOk').addEventListener('click', () => {
+  $('#confirmOverlay').classList.remove('show');
+  if (confirmCallback) confirmCallback();
+  confirmCallback = null;
+});
+
+// ========== REGISTRATION ==========
+function initApp() {
+  const hasUser = loadState();
+  if (hasUser) {
+    // User exists, skip registration
+    $('#regModal').classList.add('hidden');
+    $('#appBlur').classList.add('clear');
+    renderApp();
+    applySettings();
+  }
+}
+
+$('#submitReg').addEventListener('click', () => {
+  const first = $('#firstName').value.trim();
+  const last = $('#lastName').value.trim();
+
+  if (!first || !last) {
+    showToast('⚠️ Please fill in both names');
+    return;
+  }
+
+  // Show loader
+  $('#regForm').style.display = 'none';
+  $('#regLoader').classList.add('active');
+
+  setTimeout(() => {
+    state.user = { firstName: first, lastName: last };
+    saveState();
+    $('#regModal').classList.add('hidden');
+    $('#appBlur').classList.add('clear');
+    renderApp();
+    showToast('🎉 Welcome to Get Reward BD!');
+  }, 3000);
+});
+
+// ========== NAVIGATION ==========
+const pages = ['pageHome', 'pageRules', 'pageTask', 'pageHistory', 'pageWithdraw', 'pageSettings', 'pageAdmin'];
+let currentPage = 'pageHome';
+
+// Event delegation for nav
+$('#bottomNav').addEventListener('click', (e) => {
+  const navItem = e.target.closest('.nav-item');
+  if (!navItem) return;
+  const page = navItem.dataset.page;
+  navigateTo(page);
+});
+
+function navigateTo(pageId) {
+  currentPage = pageId;
+
+  // Hide all pages
+  pages.forEach(p => {
+    const el = $('#' + p);
+    if (el) el.classList.remove('active');
+  });
+
+  // Show target
+  const target = $('#' + pageId);
+  if (target) target.classList.add('active');
+
+  // Update nav
+  $$('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === pageId);
+  });
+
+  // Header
+  const isHome = pageId === 'pageHome';
+  $('#headerBack').style.visibility = isHome ? 'hidden' : 'visible';
+  const titleMap = {
+    pageHome: 'Get Reward BD',
+    pageRules: 'Rules',
+    pageTask: 'Task',
+    pageHistory: 'Ad History',
+    pageWithdraw: 'Withdraw',
+    pageSettings: 'Settings',
+    pageAdmin: 'Admin Panel'
+  };
+  $('#headerTitle').textContent = titleMap[pageId] || 'Get Reward BD';
+
+  // Hide bottom nav on admin
+  $('#bottomNav').style.display = pageId === 'pageAdmin' ? 'none' : 'flex';
+
+  // Refresh page data
+  if (pageId === 'pageHome') renderHome();
+  if (pageId === 'pageTask') renderTaskPage();
+  if (pageId === 'pageHistory') renderHistory();
+  if (pageId === 'pageWithdraw') renderWithdraw();
+  if (pageId === 'pageSettings') renderSettings();
+  if (pageId === 'pageAdmin') renderAdmin();
+}
+
+function goHome() {
+  if (currentPage === 'pageAdmin') {
+    navigateTo('pageSettings');
+  } else {
+    navigateTo('pageHome');
+  }
+}
+
+// ========== RENDER FUNCTIONS ==========
+function renderApp() {
+  renderHome();
+  renderTaskPage();
+}
+
+function renderHome() {
+  if (!state.user) return;
+  const { firstName, lastName } = state.user;
+
+  $('#greetSmall').textContent = firstName;
+  $('#greetBig').textContent = `Welcome, ${firstName} ${lastName}`;
+  $('#homePoints').textContent = state.points;
+  $('#homeBalance').textContent = state.balance;
+  $('#homeTodayAds').textContent = state.todayAds;
+  $('#homeTotalAds').textContent = state.totalAds;
+
+  // Progress
+  const prog = state.adProgress;
+  $('#progressText').textContent = `${prog} / 3 Ads`;
+  const pct = Math.round((prog / 3) * 100);
+  $('#progressPercent').textContent = `${pct}%`;
+  $('#progressBar').style.width = `${pct}%`;
+
+  // Announcement
+  const ann = $('#announcement');
+  if (state.announcement) {
+    ann.textContent = state.announcement;
+    ann.classList.add('visible');
+  } else {
+    ann.classList.remove('visible');
+  }
+}
+
+function renderTaskPage() {
+  const container = $('#adList');
+  container.innerHTML = '';
+
+  state.adLinks.forEach((link, i) => {
+    const key = `ad_${i}`;
+    const status = state.adStatus[key] || 'pending';
+
+    const div = document.createElement('div');
+    div.className = 'ad-link-item';
+    div.innerHTML = `
+      <div class="ad-name">${link.name}</div>
+      <button class="btn btn-sm ${status === 'done' ? 'btn-success' : 'btn-outline'} ad-watch-btn"
+        data-index="${i}" ${status !== 'pending' ? 'disabled' : ''}>
+        ${status === 'done' ? '✓ Done' : status === 'watching' ? '⏳ Wait' : '▶ Watch'}
+      </button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderHistory() {
+  $('#histTodayAds').textContent = state.todayAds;
+  $('#histTotalAds').textContent = state.totalAds;
+  $('#histTotalPoints').textContent = state.points;
+
+  const logContainer = $('#historyLog');
+  if (state.history.length === 0) {
+    logContainer.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0">No activity yet</p>';
+    return;
+  }
+
+  // Group by date
+  const grouped = {};
+  state.history.forEach(h => {
+    const d = h.date || 'Unknown';
+    if (!grouped[d]) grouped[d] = [];
+    grouped[d].push(h);
+  });
+
+  let html = '';
+  Object.keys(grouped).reverse().forEach(date => {
+    html += `<div style="font-size:12px;font-weight:700;color:var(--primary);padding:10px 0 6px;border-bottom:1px solid var(--border)">${date}</div>`;
+    grouped[date].forEach(item => {
+      html += `
+        <div class="history-item">
+          <div>
+            <div class="history-date">${item.action}</div>
+            <div class="history-detail">${item.time || ''}</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--primary)">${item.reward || ''}</div>
+        </div>`;
+    });
+  });
+
+  logContainer.innerHTML = html;
+}
+
+function renderWithdraw() {
+  if (!state.user) return;
+  $('#wdFirstName').textContent = state.user.firstName;
+  $('#wdLastName').textContent = state.user.lastName;
+  $('#wdBalance').textContent = state.balance + ' BDT';
+
+  // Detect Telegram WebApp
+  try {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
+      const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+      $('#telegramUser').value = '@' + (tgUser.username || tgUser.first_name);
+    }
+  } catch (e) { /* not in Telegram */ }
+
+  // Withdraw history
+  const container = $('#withdrawHistory');
+  if (state.withdrawRequests.length === 0) {
+    container.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:20px 0">No withdrawals yet</p>';
+    return;
+  }
+
+  let html = '';
+  state.withdrawRequests.forEach((wr, i) => {
+    const statusClass = wr.status === 'Approved' ? 'status-approved' : wr.status === 'Rejected' ? 'status-rejected' : 'status-pending';
+    html += `
+      <div class="history-item">
+        <div>
+          <div class="history-date">${wr.amount} BDT</div>
+          <div class="history-detail">${wr.date} · ${wr.telegram}</div>
+        </div>
+        <span class="withdraw-status ${statusClass}">${wr.status}</span>
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderSettings() {
+  if (!state.user) return;
+  $('#settingsName').textContent = `${state.user.firstName} ${state.user.lastName}`;
+  $('#settingsPoints').textContent = state.points;
+  $('#settingsBalance').textContent = state.balance + ' BDT';
+  $('#darkToggle').checked = state.darkMode;
+  $('#notifToggle').checked = state.notifications;
+  $('#soundToggle').checked = state.sound;
+  $('#liveToggle').checked = state.liveMode;
+}
+
+function renderAdmin() {
+  $('#adminTotalUsers').textContent = 1;
+  $('#adminTotalAds').textContent = state.totalAds;
+  $('#adminTotalEarnings').textContent = state.balance + ' BDT';
+
+  // Ad links management
+  const linksContainer = $('#adminAdLinks');
+  let linksHtml = '';
+  state.adLinks.forEach((link, i) => {
+    linksHtml += `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${link.name}</div>
+        <button class="btn btn-danger btn-sm" onclick="removeAdLink(${i})" style="padding:4px 10px;font-size:11px">✕</button>
+      </div>`;
+  });
+  linksContainer.innerHTML = linksHtml;
+
+  // Withdraw requests
+  const reqContainer = $('#adminWithdrawRequests');
+  const pending = state.withdrawRequests.filter(w => w.status === 'Pending');
+  if (pending.length === 0) {
+    reqContainer.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:10px 0">No pending requests</p>';
+    return;
+  }
+
+  let reqHtml = '';
+  state.withdrawRequests.forEach((wr, i) => {
+    if (wr.status !== 'Pending') return;
+    reqHtml += `
+      <div class="admin-request">
+        <div class="admin-request-info">
+          <strong>${state.user.firstName} ${state.user.lastName}</strong><br>
+          Telegram: ${wr.telegram}<br>
+          Amount: <strong>${wr.amount} BDT</strong><br>
+          Date: ${wr.date}
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-success btn-sm" onclick="approveWithdraw(${i})">✓ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="rejectWithdraw(${i})">✕ Reject</button>
+        </div>
+      </div>`;
+  });
+  reqContainer.innerHTML = reqHtml || '<p style="font-size:13px;color:var(--text-secondary);text-align:center;padding:10px 0">No pending requests</p>';
+}
+
+// ========== TASK / AD SYSTEM ==========
+let countdownActive = false;
+let countdownInterval = null;
+
+// Event delegation for ad watch buttons
+$('#adList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.ad-watch-btn');
+  if (!btn || btn.disabled || countdownActive) return;
+
+  const index = parseInt(btn.dataset.index);
+  const key = `ad_${index}`;
+
+  if (state.adStatus[key] === 'done') return;
+
+  // Open ad in new tab
+  const link = state.adLinks[index];
+  if (link && link.url) {
+    window.open(link.url, '_blank');
+  }
+
+  // Start countdown
+  startCountdown(index);
+});
+
+function startCountdown(adIndex) {
+  const key = `ad_${adIndex}`;
+  state.adStatus[key] = 'watching';
+  countdownActive = true;
+  saveState();
+  renderTaskPage();
+
+  const card = $('#countdownCard');
+  card.style.display = 'block';
+
+  let seconds = 25;
+  const timer = $('#countdownTimer');
+  const bar = $('#countdownBar');
+
+  timer.textContent = seconds;
+  bar.style.width = '0%';
+
+  // Disable all watch buttons
+  $$('.ad-watch-btn').forEach(b => b.disabled = true);
+
+  countdownInterval = setInterval(() => {
+    seconds--;
+    timer.textContent = seconds;
+    bar.style.width = `${((25 - seconds) / 25) * 100}%`;
+
+    if (seconds <= 0) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+      countdownActive = false;
+
+      // Mark ad as done
+      state.adStatus[key] = 'done';
+      state.adProgress++;
+      state.totalAds++;
+      state.todayAds++;
+
+      // Log history
+      const now = new Date();
+      state.history.push({
+        date: now.toISOString().split('T')[0],
+        time: now.toLocaleTimeString(),
+        action: `Watched ${state.adLinks[adIndex]?.name || 'Ad'}`,
+        reward: '+1 Ad'
+      });
+
+      // Check if 3 ads complete
+      if (state.adProgress >= 3) {
+        state.adProgress = 0;
+        state.points++;
+        state.balance++;
+
+        state.history.push({
+          date: now.toISOString().split('T')[0],
+          time: now.toLocaleTimeString(),
+          action: 'Earned 1 Point',
+          reward: '+1 BDT'
+        });
+
+        showToast('🎉 +1 Point earned! Balance: ' + state.balance + ' BDT');
+      } else {
+        showToast('✅ Ad completed! ' + state.adProgress + '/3');
+      }
+
+      saveState();
+      card.style.display = 'none';
+      renderTaskPage();
+      renderHome();
+    }
+  }, 1000);
+}
+
+// ========== WITHDRAW SYSTEM ==========
+$('#requestWithdraw').addEventListener('click', () => {
+  const telegram = $('#telegramUser').value.trim();
+  if (!telegram) {
+    showToast('⚠️ Enter your Telegram username');
+    return;
+  }
+  if (state.balance < 399) {
+    showToast('⚠️ Minimum withdraw is 399 BDT. You have ' + state.balance + ' BDT.');
+    return;
+  }
+
+  showConfirm('Confirm Withdraw', `Withdraw ${state.balance} BDT to ${telegram}?`, () => {
+    const now = new Date();
+    state.withdrawRequests.push({
+      amount: state.balance,
+      telegram: telegram,
+      date: now.toISOString().split('T')[0],
+      status: 'Pending'
+    });
+    saveState();
+    renderWithdraw();
+    showToast('📤 Withdraw request submitted!');
+  });
+});
+
+// ========== ADMIN FUNCTIONS ==========
+function openAdminLogin() {
+  $('#adminUser').value = '';
+  $('#adminPass').value = '';
+  $('#adminError').classList.remove('visible');
+  $('#adminLoginOverlay').classList.add('show');
+}
+
+function closeAdminLogin() {
+  $('#adminLoginOverlay').classList.remove('show');
+}
+
+$('#adminLoginBtn').addEventListener('click', () => {
+  const user = $('#adminUser').value.trim();
+  const pass = $('#adminPass').value.trim();
+
+  if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    state.isAdmin = true;
+    saveState();
+    closeAdminLogin();
+    navigateTo('pageAdmin');
+    showToast('🛡️ Admin logged in');
+  } else {
+    $('#adminError').classList.add('visible');
+  }
+});
+
+function logoutAdmin() {
+  state.isAdmin = false;
+  saveState();
+  navigateTo('pageSettings');
+  showToast('Admin logged out');
+}
+
+function approveWithdraw(index) {
+  state.withdrawRequests[index].status = 'Approved';
+  // Record success
+  const wr = state.withdrawRequests[index];
+  state.history.push({
+    date: new Date().toISOString().split('T')[0],
+    time: new Date().toLocaleTimeString(),
+    action: `Withdraw ${wr.amount} BDT Approved`,
+    reward: 'Paid ✓'
+  });
+  state.balance -= wr.amount;
+  if (state.balance < 0) state.balance = 0;
+  saveState();
+  renderAdmin();
+  renderHome();
+  showToast('✅ Withdraw approved & paid');
+}
+
+function rejectWithdraw(index) {
+  state.withdrawRequests[index].status = 'Rejected';
+  saveState();
+  renderAdmin();
+  showToast('❌ Withdraw rejected');
+}
+
+function setAnnouncement() {
+  const text = $('#announcementInput').value.trim();
+  if (!text) { showToast('⚠️ Enter announcement text'); return; }
+  state.announcement = text;
+  saveState();
+  renderHome();
+  showToast('📢 Announcement set');
+}
+
+function clearAnnouncement() {
+  state.announcement = '';
+  $('#announcementInput').value = '';
+  saveState();
+  renderHome();
+  showToast('Announcement cleared');
+}
+
+function addAdLink() {
+  const name = $('#newLinkName').value.trim();
+  const url = $('#newLinkUrl').value.trim();
+  if (!name || !url) { showToast('⚠️ Fill name and URL'); return; }
+  state.adLinks.push({ name, url });
+  $('#newLinkName').value = '';
+  $('#newLinkUrl').value = '';
+  saveState();
+  renderAdmin();
+  renderTaskPage();
+  showToast('🔗 Link added');
+}
+
+function removeAdLink(index) {
+  showConfirm('Remove Link', `Delete "${state.adLinks[index]?.name}"?`, () => {
+    state.adLinks.splice(index, 1);
+    saveState();
+    renderAdmin();
+    renderTaskPage();
+    showToast('Link removed');
+  });
+}
+
+// ========== SETTINGS ==========
+$('#darkToggle').addEventListener('change', function() {
+  state.darkMode = this.checked;
+  document.body.classList.toggle('dark', this.checked);
+  saveState();
+});
+
+$('#notifToggle').addEventListener('change', function() {
+  state.notifications = this.checked;
+  saveState();
+});
+
+$('#soundToggle').addEventListener('change', function() {
+  state.sound = this.checked;
+  saveState();
+});
+
+$('#liveToggle').addEventListener('change', function() {
+  state.liveMode = this.checked;
+  saveState();
+});
+
+function applySettings() {
+  document.body.classList.toggle('dark', state.darkMode);
+}
+
+function resetApp() {
+  showConfirm('Reset All Data', 'This will delete all your data including points, balance, and history. Are you sure?', () => {
+    localStorage.removeItem('getRewardBD');
+    location.reload();
+  });
+}
+
+// ========== ANTI-EXPLOIT: Refresh Detection ==========
+(function() {
+  const navType = performance.getEntriesByType('navigation')[0];
+  if (navType && navType.type === 'reload' && countdownActive) {
+    // If refreshed during countdown, don't credit
+    countdownActive = false;
+    if (countdownInterval) clearInterval(countdownInterval);
+  }
+})();
+
+// ========== AUTO SAVE (every 30s) ==========
+setInterval(() => {
+  if (state.user) saveState();
+}, 30000);
+
+// ========== VISIBILITY CHANGE ==========
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.user) {
+    // Check date change
+    const today = new Date().toISOString().split('T')[0];
+    if (state.todayDate !== today) {
+      state.todayAds = 0;
+      state.todayDate = today;
+      state.adStatus = {};
+      saveState();
+      renderHome();
+      renderTaskPage();
+    }
+  }
+});
+
+// ========== INIT ==========
+initApp();
+</script>
+</body>
+</html>
